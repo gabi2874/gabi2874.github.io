@@ -426,37 +426,36 @@ const CHALLS = [
 
   {
     id:2,
-    title:"RETO 3 - Mas sobre las IP",
+    title:"RETO 3 - ¿Qué es un dominio/subdominio?",
     points:220,
     html: `
       <img src="Logo_CIBERLIGA.png" class="modal-logo" alt="Logo Ciberliga">
       <div class="desc">
-        <p><strong>IP: un número que “identifica” en internet</strong></p>
-        <p>Una IP es una dirección numérica (por ejemplo, <code>131.3.121.124</code>) que permite que tu ordenador encuentre un servidor en internet. Los dominios (como <code>ejemplo.es</code>) son nombres fáciles para humanos, pero por debajo se traducen a una IP.</p>
+        <p><strong>¿Qué son un dominio, un subdominio y una URL?</strong></p>
+        <p>Cuando escribes una dirección en el navegador, el <strong>DNS</strong> consulta qué dirección IP está asociada al nombre de la web. Así, puedes usar un nombre fácil de recordar sin tener que memorizar la IP.</p>
 
-        <p><strong>¿Qué puedes averiguar con una IP?</strong></p>
+        <p><strong>Las partes de una dirección web</strong></p>
         <ul>
-          <li>Un <strong>teléfono de contacto</strong> relacionado.</li>
-          <li>Una fecha de creación del dominio.</li>
-          <li>Contactos de abuso o datos de red útiles para reportar incidentes.</li>
+          <li><strong>Dominio:</strong> es el nombre principal de una web, como <code>marca.es</code>.</li>
+          <li><strong>Subdominio:</strong> se forma al añadir un nombre y un punto delante del dominio. En <code>marca.realmadrid.es</code>, la parte <code>marca</code> puede identificar la web de la marca.</li>
+          <li><strong>URL:</strong> es la dirección completa de una página o recurso. En <code>https://marca.realmadrid.es/ligas</code>, <code>https://</code> indica cómo se conecta el navegador, <code>marca.realmadrid.es</code> es el nombre de la web y <code>/realmadrid</code> es la ruta de la página.</li>
         </ul>
 
-        <p><strong>Reto:</strong> averigua la IP del dominio <a href="https://www.almaden.es" target="_blank" rel="noopener"><strong>www.almaden.es</strong></a> y escríbela como bandera.</p>
+        <p><strong>Reto:</strong> abre la <a href="https://manzanares.es/ayuntamiento/corporacion" target="_blank" rel="noopener"><strong>página de la corporación municipal de Manzanares</strong></a>, identifica su dominio y averigua qué dirección IPv4 tiene. Escribe esa IP como bandera.</p>
 
         <p><strong>Cómo consultarlo</strong></p>
-        
-	<ul>
-          <li>En <strong>Símbolo del sistema</strong>: usa el comando <code>ping</code>.</li>
-          <li>O una consulta a través de herramientas OSINT como <a href="https://whois.domaintools.com/" target="_blank" rel="noopener"><strong>WHOIS</strong></a>.</li>
+        <ul>
+          <li>En <strong>Símbolo del sistema</strong>, escribe <code>nslookup -type=A</code>, seguido de un espacio y del dominio que has identificado. El registro <strong>A</strong> muestra la IPv4 asociada al nombre consultado.</li>
+          <li>También puedes usar <code>ping -4</code> seguido de un espacio y del dominio. Fíjate en la IP de la primera línea.</li>
         </ul>
 
       </div>
     `,
     hints: [
-      `Si <code>ping</code> devuelve una IP distinta a una consulta WHOIS, contrasta con al menos dos fuentes (WHOIS + ping).`
+      `Un subdominio llevaría una parte adicional antes del dominio, como <code>biblioteca.</code> en el ejemplo. Busca el nombre de la web entre <code>https://</code> y la siguiente barra. Lo que sigue a esa barra es la ruta de la página.`
     ],
     norm: "lower",
-    expectedHash: "4f07e8111b15d6705aef04d02407755b9241e91a5fa93fac58d5f5c19a9e1724"
+    expectedHash: "914f6a954933b96b4f31190afdcccdf9b5ada5ac19715ef9f71347d5ed8e71c1"
   },
 
   {
